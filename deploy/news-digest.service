@@ -1,0 +1,18 @@
+[Unit]
+Description=Telegram IT news digest
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=simple
+DynamicUser=yes
+StateDirectory=news-digest
+StateDirectoryMode=0700
+WorkingDirectory=/opt/news-digest
+EnvironmentFile=/etc/news-digest.env
+ExecStart=/opt/news-digest/.venv/bin/python -u main.py run
+Restart=on-failure
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target
